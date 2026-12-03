@@ -14,12 +14,13 @@ export class LmChatBaseten implements INodeType {
 		icon: { light: 'file:../../icons/baseten.svg', dark: 'file:../../icons/baseten.dark.svg' },
 		group: ['transform'],
 		version: [1],
+		subtitle: '={{$parameter["model"]}}',
 		description: 'Use Baseten-hosted chat models via the OpenAI-compatible API',
 		defaults: {
 			name: 'Baseten Chat Model',
 		},
 		codex: {
-			categories: ['assistant'],
+			categories: ['AI'],
 			subcategories: {
 				AI: ['Language Models', 'Root Nodes'],
 				'Language Models': ['Chat Models (Recommended)'],

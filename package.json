@@ -1,6 +1,6 @@
 {
 	"name": "@basetenlabs/n8n-nodes-baseten",
-	"version": "1.0.0",
+	"version": "1.0.1-rc.0",
 	"description": "n8n community node for Baseten chat model integration",
 	"license": "MIT",
 	"homepage": "https://baseten.co",
@@ -13,7 +13,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/basetenlabs/n8n-nodes-baseten.git"
+		"url": "git+https://github.com/basetenlabs/n8n-nodes-baseten.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -25,10 +25,12 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"publishConfig": {
-		"access": "public"
+		"access": "public",
+		"provenance": true
 	},
 	"n8n": {
 		"n8nNodesApiVersion": 1,
@@ -42,14 +44,14 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "*",
+		"@n8n/node-cli": "1.4.2",
 		"eslint": "9.32.0",
 		"prettier": "3.6.2",
 		"release-it": "^19.0.4",
 		"typescript": "5.9.2"
 	},
 	"peerDependencies": {
-		"n8n-workflow": "*",
-		"@n8n/ai-node-sdk": "*"
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
 	}
 }
