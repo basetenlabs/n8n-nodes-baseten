@@ -9,7 +9,9 @@
 #   1. On main, set "version" in package.json (e.g. 1.0.1-rc.0 or 1.0.1) and
 #      merge that change through a pull request.
 #   2. Push a matching tag on the merged commit:  git tag 1.0.1-rc.0 && git push origin 1.0.1-rc.0
-#   3. Approve the `npm-publish` environment deployment in the Actions run.
+#      Only repo admins can push release tags (the "release tags" ruleset), and
+#      the build job rejects a tag whose commit is not on main. The publish
+#      then runs without a further approval.
 #
 # Dist-tags: a prerelease version (anything with a "-", e.g. 1.0.1-rc.0) is
 # published under the `next` dist-tag, so `npm install` and n8n's community
@@ -103,7 +105,8 @@ jobs:
     name: Publish to npm
     needs: build
     runs-on: ubuntu-24.04
-    # Required reviewers and the tag-only deployment rule live on this environment.
+    # The trusted publisher on npm is bound to this environment, which only
+    # accepts deployments from release tags.
     environment:
       name: npm-publish
       url: https://www.npmjs.com/package/@basetenlabs/n8n-nodes-baseten
