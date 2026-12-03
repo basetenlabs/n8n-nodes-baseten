@@ -1,6 +1,6 @@
 {
 	"name": "@basetenlabs/n8n-nodes-baseten",
-	"version": "1.0.1-rc.0",
+	"version": "1.0.1",
 	"description": "n8n community node for Baseten chat model integration",
 	"license": "MIT",
 	"homepage": "https://baseten.co",
